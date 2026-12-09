@@ -9,6 +9,12 @@
 
 ## [Unreleased]
 
+---
+
+## [1.6.5] - 2026-12-09
+
+**依赖更新与工程化维护**: 同步升级 Avalonia 12.2.1 / Downloader 7.1.0 / Microsoft.Extensions 11.0.1 及测试相关依赖 (xunit.v3 4.0.4 / coverlet.collector 10.1.1); Dependabot 每周更新检查日由周一调整为周五.
+
 ### Changed
 
 - 工程化: Dependabot 每周更新检查日由周一调整为周五 (NuGet 与 GitHub Actions 两个更新任务同步调整, 固定在周五 08:00 Asia/Shanghai 发起检查)
@@ -662,7 +668,8 @@
 - Core 层: 游戏实例释放移入 Game 属性 setter, 修复游戏切换 (开始新游戏/恢复存档/退出) 时先 Dispose 旧实例再赋值新实例抛 ObjectDisposedException 的问题
 - UI 层: 日志轮转提前捕获最新日志文件名, 修复 MoveTo 后 FileInfo.Name 变化导致旧日志误入清理范围的问题
 
-[Unreleased]: https://github.com/xiting910/MineClearance/compare/v1.6.4...HEAD
+[Unreleased]: https://github.com/xiting910/MineClearance/compare/v1.6.5...HEAD
+[1.6.5]: https://github.com/xiting910/MineClearance/releases/tag/v1.6.5
 [1.6.4]: https://github.com/xiting910/MineClearance/releases/tag/v1.6.4
 [1.6.3]: https://github.com/xiting910/MineClearance/releases/tag/v1.6.3
 [1.6.2]: https://github.com/xiting910/MineClearance/releases/tag/v1.6.2
