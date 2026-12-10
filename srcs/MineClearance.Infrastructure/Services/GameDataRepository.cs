@@ -77,7 +77,7 @@ internal sealed partial class GameDataRepository : IGameDataRepository
             // 如果结果不为空, 则将有效的结果按开始时间降序排序后添加到结果列表中
             if (results is not null)
             {
-                _results.AddRange(results.Where(r => r.IsValid()).OrderByDescending(r => r.StartTime));
+                _results.AddRange(results.Where(static r => r.IsValid()).OrderByDescending(static r => r.StartTime));
             }
         }
         catch (Exception ex)

@@ -92,9 +92,9 @@ public sealed class FileLoggerProviderTests
     private static FileLoggerProvider CreateProvider(LogLevel level = LogLevel.Information)
     {
         var section = new Mock<IConfigurationSection>();
-        _ = section.SetupGet(s => s[nameof(FileLoggerOptions.Level)]).Returns(level.ToString());
+        _ = section.SetupGet(static s => s[nameof(FileLoggerOptions.Level)]).Returns(level.ToString());
         var configuration = new Mock<IConfiguration>();
-        _ = configuration.Setup(c => c.GetSection(nameof(FileLoggerOptions))).Returns(section.Object);
+        _ = configuration.Setup(static c => c.GetSection(nameof(FileLoggerOptions))).Returns(section.Object);
         return new(new FileLoggerOptions(configuration.Object));
     }
 

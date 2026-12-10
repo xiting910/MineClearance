@@ -30,7 +30,7 @@ file static class Program
     [STAThread]
     private static int Main(string[] args)
     {
-        AppDomain.CurrentDomain.UnhandledException += (_, e) =>
+        AppDomain.CurrentDomain.UnhandledException += static (_, e) =>
         {
             var ex = e.ExceptionObject as Exception ?? new UnknownException(e.ExceptionObject.ToString());
             UnhandledExceptionHelper.HandleException(e.IsTerminating, ex);
@@ -51,7 +51,7 @@ file static class Program
         using var service = new ServiceCollection()
             .AddSingleton(server)
             .AddSingleton<IConfiguration>(Initialize())
-            .AddLogging(builder => builder.AddFileLogger())
+            .AddLogging(static builder => builder.AddFileLogger())
             .AddCore()
             .AddInfrastructure()
             .AddSingleton<UIOptions>()

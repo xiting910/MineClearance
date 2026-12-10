@@ -9,6 +9,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- 代码风格: 匿名函数统一声明为 static (按 .editorconfig 的 csharp_prefer_static_anonymous_function 约定, 为 Core / Infrastructure / UI 与各测试项目中不捕获外部状态的 lambda 及匿名方法补上 static 修饰, 避免无谓的闭包分配, 行为不变)
+
 ---
 
 ## [1.6.5] - 2026-12-09

@@ -58,6 +58,6 @@ public sealed class GameConfigTests
     [Fact]
     public void FromDifficulty_自定义难度_抛出ArgumentException()
     {
-        _ = Assert.Throws<ArgumentException>(() => GameConfig.FromDifficulty(GameDifficulty.Custom));
+        _ = Assert.Throws<ArgumentException>(static () => GameConfig.FromDifficulty(GameDifficulty.Custom));
     }
 }

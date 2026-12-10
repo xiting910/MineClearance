@@ -97,8 +97,8 @@ internal sealed class GameBoardDictionary : IGameBoardDictionary
     /// <inheritdoc/>
     public IReadOnlyDictionary<Position, CellType> GetCellStates()
     {
-        return _cells.Where(kvp => kvp.Value.Type is not CellType.Unopened)
-            .ToDictionary(kvp => kvp.Key, kvp => kvp.Value.Type);
+        return _cells.Where(static kvp => kvp.Value.Type is not CellType.Unopened)
+            .ToDictionary(static kvp => kvp.Key, static kvp => kvp.Value.Type);
     }
 
     /// <inheritdoc/>
@@ -134,11 +134,11 @@ internal sealed class GameBoardDictionary : IGameBoardDictionary
     {
         if (e.PropertyName is nameof(Cell.Type))
         {
-            OpenedCount = _cells.Values.Count(cell =>
+            OpenedCount = _cells.Values.Count(static cell =>
                 cell.Type is CellType.Empty or CellType.Number or CellType.WarningNumber
             );
-            FlagCount = _cells.Values.Count(cell => cell.Type is CellType.Flagged);
-            QuestionCount = _cells.Values.Count(cell => cell.Type is CellType.Question);
+            FlagCount = _cells.Values.Count(static cell => cell.Type is CellType.Flagged);
+            QuestionCount = _cells.Values.Count(static cell => cell.Type is CellType.Question);
         }
     }
 }

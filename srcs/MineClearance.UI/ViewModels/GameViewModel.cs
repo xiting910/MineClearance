@@ -426,7 +426,7 @@ public sealed partial class GameViewModel : ObservableObject
     private void BuildCellPool()
     {
         Cells = [.. Position.GetAllPositions(Core.Constants.MaxBoardHeight, Core.Constants.MaxBoardWidth)
-            .Select(position => new CellViewModel(PlaceholderCell, position))];
+            .Select(static position => new CellViewModel(PlaceholderCell, position))];
     }
 
     /// <summary>

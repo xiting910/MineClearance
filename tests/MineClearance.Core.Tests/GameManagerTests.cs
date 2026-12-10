@@ -55,8 +55,8 @@ public sealed class GameManagerTests
     private static Mock<IGame> CreateGameMock(GameDifficulty difficulty, GameConfig config)
     {
         var mock = new Mock<IGame>();
-        _ = mock.SetupGet(game => game.Difficulty).Returns(difficulty);
-        _ = mock.SetupGet(game => game.Config).Returns(config);
+        _ = mock.SetupGet(static game => game.Difficulty).Returns(difficulty);
+        _ = mock.SetupGet(static game => game.Config).Returns(config);
         return mock;
     }
 
@@ -82,14 +82,14 @@ public sealed class GameManagerTests
     public void StartNewGame_内置难度_创建游戏并删除旧存档()
     {
         var game = new Mock<IGame>();
-        _ = _gameFactory.Setup(factory => factory.CreateGame(GameDifficulty.Beginner)).Returns(game.Object);
+        _ = _gameFactory.Setup(static factory => factory.CreateGame(GameDifficulty.Beginner)).Returns(game.Object);
 
         _manager.StartNewGame(GameDifficulty.Beginner);
 
         Assert.Same(game.Object, _manager.Game);
-        _gameFactory.Verify(factory => factory.CreateGame(GameDifficulty.Beginner), Times.Once);
+        _gameFactory.Verify(static factory => factory.CreateGame(GameDifficulty.Beginner), Times.Once);
         _dataRepository.Verify(
-            repository => repository.DeleteGameSaveDataAsync(It.IsAny<CancellationToken>()), Times.Once
+            static repository => repository.DeleteGameSaveDataAsync(It.IsAny<CancellationToken>()), Times.Once
         );
     }
 
@@ -110,22 +110,22 @@ public sealed class GameManagerTests
     public void StartNewGame_有效配置_使用配置创建游戏()
     {
         var game = new Mock<IGame>();
-        _ = _gameFactory.Setup(factory => factory.CreateGame(Config, It.IsAny<int?>())).Returns(game.Object);
+        _ = _gameFactory.Setup(static factory => factory.CreateGame(Config, It.IsAny<int?>())).Returns(game.Object);
 
         _manager.StartNewGame(Config);
 
         Assert.Same(game.Object, _manager.Game);
-        _gameFactory.Verify(factory => factory.CreateGame(Config, null), Times.Once);
+        _gameFactory.Verify(static factory => factory.CreateGame(Config, null), Times.Once);
     }
 
     [Fact]
     public void StartNewGame_指定种子_传递给工厂()
     {
-        _ = _gameFactory.Setup(factory => factory.CreateGame(Config, 123)).Returns(new Mock<IGame>().Object);
+        _ = _gameFactory.Setup(static factory => factory.CreateGame(Config, 123)).Returns(new Mock<IGame>().Object);
 
         _manager.StartNewGame(Config, 123);
 
-        _gameFactory.Verify(factory => factory.CreateGame(Config, 123), Times.Once);
+        _gameFactory.Verify(static factory => factory.CreateGame(Config, 123), Times.Once);
     }
 
     [Fact]
@@ -168,8 +168,8 @@ public sealed class GameManagerTests
     {
         _manager.RestartCurrentGame();
 
-        _gameFactory.Verify(factory => factory.CreateGame(It.IsAny<GameDifficulty>()), Times.Never);
-        _gameFactory.Verify(factory => factory.CreateGame(
+        _gameFactory.Verify(static factory => factory.CreateGame(It.IsAny<GameDifficulty>()), Times.Never);
+        _gameFactory.Verify(static factory => factory.CreateGame(
             It.IsAny<GameConfig>(), It.IsAny<int?>()), Times.Never
         );
     }
@@ -178,37 +178,37 @@ public sealed class GameManagerTests
     public void RestartCurrentGame_自定义难度_使用配置重新开始()
     {
         var game = CreateGameMock(GameDifficulty.Custom, Config);
-        _ = _gameFactory.Setup(factory => factory.CreateGame(Config, It.IsAny<int?>())).Returns(game.Object);
+        _ = _gameFactory.Setup(static factory => factory.CreateGame(Config, It.IsAny<int?>())).Returns(game.Object);
         _manager.StartNewGame(Config);
 
         _manager.RestartCurrentGame();
 
-        _gameFactory.Verify(factory => factory.CreateGame(Config, It.IsAny<int?>()), Times.Exactly(2));
+        _gameFactory.Verify(static factory => factory.CreateGame(Config, It.IsAny<int?>()), Times.Exactly(2));
     }
 
     [Fact]
     public void RestartCurrentGame_内置难度_使用难度重新开始()
     {
         var game = CreateGameMock(GameDifficulty.Beginner, Constants.BeginnerConfig);
-        _ = _gameFactory.Setup(factory => factory.CreateGame(GameDifficulty.Beginner)).Returns(game.Object);
+        _ = _gameFactory.Setup(static factory => factory.CreateGame(GameDifficulty.Beginner)).Returns(game.Object);
         _manager.StartNewGame(GameDifficulty.Beginner);
 
         _manager.RestartCurrentGame();
 
-        _gameFactory.Verify(factory => factory.CreateGame(GameDifficulty.Beginner), Times.Exactly(2));
+        _gameFactory.Verify(static factory => factory.CreateGame(GameDifficulty.Beginner), Times.Exactly(2));
     }
 
     [Fact]
     public void ExitWithoutSaving_清空当前游戏并释放()
     {
         var game = new Mock<IGame>();
-        _ = _gameFactory.Setup(factory => factory.CreateGame(GameDifficulty.Beginner)).Returns(game.Object);
+        _ = _gameFactory.Setup(static factory => factory.CreateGame(GameDifficulty.Beginner)).Returns(game.Object);
         _manager.StartNewGame(GameDifficulty.Beginner);
 
         _manager.ExitWithoutSaving();
 
         Assert.Null(_manager.Game);
-        game.Verify(g => g.Dispose(), Times.Once);
+        game.Verify(static g => g.Dispose(), Times.Once);
     }
 
     [Fact]
@@ -218,12 +218,12 @@ public sealed class GameManagerTests
 
         Assert.True(result);
         _dataRepository.Verify(
-            repository =>
+            static repository =>
                 repository.SaveGameSaveDataAsync(It.IsAny<GameSaveData>(), It.IsAny<CancellationToken>()),
             Times.Never
         );
         _dataRepository.Verify(
-            repository => repository.DeleteGameSaveDataAsync(It.IsAny<CancellationToken>()), Times.Never
+            static repository => repository.DeleteGameSaveDataAsync(It.IsAny<CancellationToken>()), Times.Never
         );
     }
 
@@ -254,10 +254,10 @@ public sealed class GameManagerTests
     public async Task SaveAndExitAsync_没有存档数据_删除旧存档并退出()
     {
         var game = new Mock<IGame>();
-        _ = game.Setup(g => g.GetSaveData()).Returns((GameSaveData?)null);
-        _ = _gameFactory.Setup(factory => factory.CreateGame(GameDifficulty.Beginner)).Returns(game.Object);
+        _ = game.Setup(static g => g.GetSaveData()).Returns((GameSaveData?)null);
+        _ = _gameFactory.Setup(static factory => factory.CreateGame(GameDifficulty.Beginner)).Returns(game.Object);
         _ = _dataRepository.Setup(
-            repository => repository.DeleteGameSaveDataAsync(It.IsAny<CancellationToken>())
+            static repository => repository.DeleteGameSaveDataAsync(It.IsAny<CancellationToken>())
         ).ReturnsAsync(true);
         _manager.StartNewGame(GameDifficulty.Beginner);
 
@@ -266,7 +266,7 @@ public sealed class GameManagerTests
         Assert.True(result);
         Assert.Null(_manager.Game);
         _dataRepository.Verify(
-            repository => repository.DeleteGameSaveDataAsync(It.IsAny<CancellationToken>()), Times.Exactly(2)
+            static repository => repository.DeleteGameSaveDataAsync(It.IsAny<CancellationToken>()), Times.Exactly(2)
         );
     }
 
@@ -324,21 +324,21 @@ public sealed class GameManagerTests
     public async Task 游戏结束_保存结果失败_不删除存档()
     {
         _ = _dataRepository.Setup(
-            repository => repository.AddGameResultAsync(It.IsAny<GameResult>(), It.IsAny<CancellationToken>())
+            static repository => repository.AddGameResultAsync(It.IsAny<GameResult>(), It.IsAny<CancellationToken>())
         ).ReturnsAsync(false);
         var result = GameResult.CreateWin(42, GameDifficulty.Beginner, StartTime, TimeSpan.FromMinutes(1));
         var game = new Mock<IGame>();
-        _ = game.SetupGet(g => g.Result).Returns(result);
-        _ = _gameFactory.Setup(factory => factory.CreateGame(GameDifficulty.Beginner)).Returns(game.Object);
+        _ = game.SetupGet(static g => g.Result).Returns(result);
+        _ = _gameFactory.Setup(static factory => factory.CreateGame(GameDifficulty.Beginner)).Returns(game.Object);
         _manager.StartNewGame(GameDifficulty.Beginner);
 
         game.Raise(
-            g => g.PropertyChanged += null, game.Object, new PropertyChangedEventArgs(nameof(IGame.Result))
+            static g => g.PropertyChanged += null, game.Object, new PropertyChangedEventArgs(nameof(IGame.Result))
         );
         await Task.Delay(200, TestContext.Current.CancellationToken);
 
         _dataRepository.Verify(
-            repository => repository.DeleteGameSaveDataAsync(It.IsAny<CancellationToken>()), Times.Once
+            static repository => repository.DeleteGameSaveDataAsync(It.IsAny<CancellationToken>()), Times.Once
         );
     }
 
@@ -347,17 +347,17 @@ public sealed class GameManagerTests
     {
         var oldGame = new Mock<IGame>();
         var newGame = new Mock<IGame>();
-        _ = _gameFactory.SetupSequence(factory => factory.CreateGame(It.IsAny<GameDifficulty>()))
+        _ = _gameFactory.SetupSequence(static factory => factory.CreateGame(It.IsAny<GameDifficulty>()))
             .Returns(oldGame.Object).Returns(newGame.Object);
         _manager.StartNewGame(GameDifficulty.Beginner);
         _manager.StartNewGame(GameDifficulty.Intermediate);
 
         oldGame.Raise(
-            g => g.PropertyChanged += null, oldGame.Object, new PropertyChangedEventArgs(nameof(IGame.Result))
+            static g => g.PropertyChanged += null, oldGame.Object, new PropertyChangedEventArgs(nameof(IGame.Result))
         );
 
         _dataRepository.Verify(
-            repository => repository.AddGameResultAsync(It.IsAny<GameResult>(), It.IsAny<CancellationToken>()), Times.Never
+            static repository => repository.AddGameResultAsync(It.IsAny<GameResult>(), It.IsAny<CancellationToken>()), Times.Never
         );
     }
 }

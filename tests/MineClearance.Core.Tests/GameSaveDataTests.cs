@@ -46,7 +46,7 @@ public sealed class GameSaveDataTests
     public void Create_自定义难度_抛出ArgumentException()
     {
         _ = Assert.Throws<ArgumentException>(
-            () => GameSaveData.Create(
+            static () => GameSaveData.Create(
                 42, GameDifficulty.Custom, StartTime, TimeSpan.Zero, BeginnerMineField, EmptyCellStates
             )
         );

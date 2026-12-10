@@ -89,9 +89,9 @@ public sealed class FileLoggerOptionsTests
     private static IConfiguration CreateConfiguration(string? level)
     {
         var section = new Mock<IConfigurationSection>();
-        _ = section.SetupGet(s => s[nameof(FileLoggerOptions.Level)]).Returns(level);
+        _ = section.SetupGet(static s => s[nameof(FileLoggerOptions.Level)]).Returns(level);
         var configuration = new Mock<IConfiguration>();
-        _ = configuration.Setup(c => c.GetSection(nameof(FileLoggerOptions))).Returns(section.Object);
+        _ = configuration.Setup(static c => c.GetSection(nameof(FileLoggerOptions))).Returns(section.Object);
         return configuration.Object;
     }
 }

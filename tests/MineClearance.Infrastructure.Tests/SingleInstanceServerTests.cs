@@ -68,7 +68,7 @@ public sealed class SingleInstanceServerTests
         using var server = CreateServer(out _);
         using var cts = new CancellationTokenSource();
 
-        var waitTask = server.WaitForActivationRequestsAsync(() => { }, cts.Token);
+        var waitTask = server.WaitForActivationRequestsAsync(static () => { }, cts.Token);
         cts.Cancel();
 
         await waitTask.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken);

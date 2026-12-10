@@ -38,7 +38,7 @@ public sealed class UIOptionsTests
         var config = new ConfigurationBuilder()
             .AddInMemoryCollection(
                 sectionValues.ToDictionary(
-                    pair => $"{nameof(UIOptions)}:{pair.Key}", pair => (string?)pair.Value
+                    static pair => $"{nameof(UIOptions)}:{pair.Key}", static pair => (string?)pair.Value
                 )
             )
             .Build();

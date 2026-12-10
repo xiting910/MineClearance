@@ -25,7 +25,7 @@ public sealed class MineFieldTests
     {
         var mock = new Mock<IMineGenerator>();
         _ = mock.Setup(
-            generator => generator.GenerateMines(It.IsAny<GameConfig>(), It.IsAny<Position>(), It.IsAny<int>())
+            static generator => generator.GenerateMines(It.IsAny<GameConfig>(), It.IsAny<Position>(), It.IsAny<int>())
         ).Returns(mines);
         return mock;
     }
@@ -108,7 +108,7 @@ public sealed class MineFieldTests
         Assert.Equal(81, mineMap.Length);
         Assert.True(mineMap[0]);
         Assert.True(mineMap[40]);
-        Assert.Equal(79, mineMap.Cast<bool>().Count(value => !value));
+        Assert.Equal(79, mineMap.Cast<bool>().Count(static value => !value));
     }
 
     [Fact]
@@ -127,7 +127,7 @@ public sealed class MineFieldTests
     {
         var mock = new Mock<IMineGenerator>();
         _ = mock.SetupSequence(
-            generator => generator.GenerateMines(It.IsAny<GameConfig>(), It.IsAny<Position>(), It.IsAny<int>())
+            static generator => generator.GenerateMines(It.IsAny<GameConfig>(), It.IsAny<Position>(), It.IsAny<int>())
         ).Returns([new(0, 0)]).Returns([new(8, 8)]);
         var mineField = new MineField(mock.Object);
 

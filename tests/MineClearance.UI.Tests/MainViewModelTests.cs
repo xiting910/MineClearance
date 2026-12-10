@@ -56,7 +56,7 @@ public sealed class MainViewModelTests
     [Fact]
     public void 构造_仓储有存档_HasSaveData为true()
     {
-        _ = _dataRepository.SetupGet(r => r.SaveData).Returns(CreateSaveData());
+        _ = _dataRepository.SetupGet(static r => r.SaveData).Returns(CreateSaveData());
 
         var viewModel = new MainViewModel(_dataRepository.Object, _gameManager.Object);
 
@@ -144,7 +144,7 @@ public sealed class MainViewModelTests
 
         _viewModel.StartNewGameCommand.Execute(null);
 
-        _gameManager.Verify(m => m.StartNewGame(new(5, 7, 8), 42), Times.Once);
+        _gameManager.Verify(static m => m.StartNewGame(new(5, 7, 8), 42), Times.Once);
     }
 
     [Fact]
@@ -158,7 +158,7 @@ public sealed class MainViewModelTests
 
         _viewModel.StartNewGameCommand.Execute(null);
 
-        _gameManager.Verify(m => m.StartNewGame(new(5, 7, 8), null), Times.Once);
+        _gameManager.Verify(static m => m.StartNewGame(new(5, 7, 8), null), Times.Once);
     }
 
     [Fact]
@@ -243,12 +243,12 @@ public sealed class MainViewModelTests
     {
         Assert.False(_viewModel.HasSaveData);
 
-        _ = _dataRepository.SetupGet(r => r.SaveData).Returns(CreateSaveData());
+        _ = _dataRepository.SetupGet(static r => r.SaveData).Returns(CreateSaveData());
         _viewModel.RefreshSaveDataState();
 
         Assert.True(_viewModel.HasSaveData);
 
-        _ = _dataRepository.SetupGet(r => r.SaveData).Returns((GameSaveData?)null);
+        _ = _dataRepository.SetupGet(static r => r.SaveData).Returns((GameSaveData?)null);
         _viewModel.RefreshSaveDataState();
 
         Assert.False(_viewModel.HasSaveData);

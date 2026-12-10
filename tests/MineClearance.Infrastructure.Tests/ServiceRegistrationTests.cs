@@ -21,7 +21,7 @@ public sealed class ServiceRegistrationTests
 
         _ = services.Object.AddInfrastructure();
 
-        services.Verify(s => s.Add(It.Is<ServiceDescriptor>(d =>
+        services.Verify(static s => s.Add(It.Is<ServiceDescriptor>(static d =>
             d.ServiceType == typeof(IGameDataRepository) &&
             d.Lifetime == ServiceLifetime.Singleton
         )), Times.Once);
@@ -34,7 +34,7 @@ public sealed class ServiceRegistrationTests
 
         _ = services.Object.AddInfrastructure();
 
-        services.Verify(s => s.Add(It.Is<ServiceDescriptor>(d =>
+        services.Verify(static s => s.Add(It.Is<ServiceDescriptor>(static d =>
             d.ServiceType == typeof(IUpdateService) &&
             d.Lifetime == ServiceLifetime.Singleton
         )), Times.Once);
@@ -47,11 +47,11 @@ public sealed class ServiceRegistrationTests
 
         _ = services.Object.AddInfrastructure();
 
-        services.Verify(s => s.Add(It.Is<ServiceDescriptor>(d =>
+        services.Verify(static s => s.Add(It.Is<ServiceDescriptor>(static d =>
             d.ServiceType == typeof(FileLoggerOptions) &&
             d.Lifetime == ServiceLifetime.Singleton
         )), Times.Once);
-        services.Verify(s => s.Add(It.IsAny<ServiceDescriptor>()), Times.Exactly(3));
+        services.Verify(static s => s.Add(It.IsAny<ServiceDescriptor>()), Times.Exactly(3));
     }
 
     [Fact]
@@ -59,11 +59,11 @@ public sealed class ServiceRegistrationTests
     {
         var services = new Mock<IServiceCollection>();
         var loggingBuilder = new Mock<ILoggingBuilder>();
-        _ = loggingBuilder.SetupGet(b => b.Services).Returns(services.Object);
+        _ = loggingBuilder.SetupGet(static b => b.Services).Returns(services.Object);
 
         loggingBuilder.Object.AddFileLogger();
 
-        services.Verify(s => s.Add(It.Is<ServiceDescriptor>(d =>
+        services.Verify(static s => s.Add(It.Is<ServiceDescriptor>(static d =>
             d.ServiceType == typeof(ILoggerProvider) &&
             d.Lifetime == ServiceLifetime.Singleton &&
             d.ImplementationType == typeof(FileLoggerProvider)

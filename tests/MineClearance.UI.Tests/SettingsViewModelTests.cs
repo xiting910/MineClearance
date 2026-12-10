@@ -205,7 +205,7 @@ public sealed class SettingsViewModelTests
         Assert.Equal(string.Empty, _viewModel.BackgroundImages[0].FileName);
         Assert.Equal(
             Constants.BuiltInBackgroundImageFileNames,
-            _viewModel.BackgroundImages.Skip(1).Select(option => option.FileName)
+            _viewModel.BackgroundImages.Skip(1).Select(static option => option.FileName)
         );
     }
 
@@ -236,7 +236,7 @@ public sealed class SettingsViewModelTests
             var viewModel = new SettingsViewModel(_uiOptions, _loggerOptions, _toast, _update);
 
             Assert.Equal(
-                ["a.jpg", "b.png"], viewModel.BackgroundImages.Skip(1).Select(option => option.FileName)
+                ["a.jpg", "b.png"], viewModel.BackgroundImages.Skip(1).Select(static option => option.FileName)
             );
         }
         finally
@@ -327,7 +327,7 @@ public sealed class SettingsViewModelTests
         );
         Assert.Equal(
             Constants.BuiltInBackgroundImageFileNames,
-            _viewModel.BackgroundImages.Skip(1).Select(option => option.FileName)
+            _viewModel.BackgroundImages.Skip(1).Select(static option => option.FileName)
         );
     }
 

@@ -248,7 +248,7 @@ public sealed class HistoryViewModelTests
         await _viewModel.DeleteSelectedCommand.ExecuteAsync(null);
 
         _repository.Verify(
-            r => r.DeleteGameResultAsync(It.IsAny<GameResult>(), It.IsAny<CancellationToken>()), Times.Never
+            static r => r.DeleteGameResultAsync(It.IsAny<GameResult>(), It.IsAny<CancellationToken>()), Times.Never
         );
     }
 
@@ -271,7 +271,7 @@ public sealed class HistoryViewModelTests
         _ = _viewModel.ClearAllCommand.ExecuteAsync(null); // 首次点击进入确认
         await _viewModel.ClearAllCommand.ExecuteAsync(null); // 确认后立即再点
 
-        _repository.Verify(r => r.ClearGameResultsAsync(It.IsAny<CancellationToken>()), Times.Once);
+        _repository.Verify(static r => r.ClearGameResultsAsync(It.IsAny<CancellationToken>()), Times.Once);
         Assert.Equal("清空历史", _viewModel.ClearAllButtonText);
     }
 

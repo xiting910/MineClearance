@@ -116,7 +116,7 @@ internal sealed partial class UpdateService(
     {
         // 只有不是检查中或下载中的状态才能发起检查请求, 否则忽略
         if (!_state.SpinPredicateAndSet(
-            state => state is not UpdateState.Checking and not UpdateState.Downloading,
+            static state => state is not UpdateState.Checking and not UpdateState.Downloading,
             UpdateState.Checking,
             out var previousState
         )) { return; }

@@ -85,13 +85,13 @@ public sealed class GameTests
     private static Mock<IMineField> CreateMineFieldMock()
     {
         var mock = new Mock<IMineField>();
-        _ = mock.Setup(m => m.Generate(It.IsAny<GameConfig>(), It.IsAny<Position>(), It.IsAny<int>()));
-        _ = mock.Setup(m => m.Apply(It.IsAny<GameConfig>(), It.IsAny<BitArray>()));
-        _ = mock.Setup(m => m.GetAdjacentMineCount(It.IsAny<Position>()))
-            .Returns((Position position) => AdjacentMineCounts[position.ToIndex(Columns)]);
-        _ = mock.Setup(m => m.IsMine(It.IsAny<Position>()))
-            .Returns((Position position) => IsMine(position));
-        _ = mock.Setup(m => m.GetMineMap())
+        _ = mock.Setup(static m => m.Generate(It.IsAny<GameConfig>(), It.IsAny<Position>(), It.IsAny<int>()));
+        _ = mock.Setup(static m => m.Apply(It.IsAny<GameConfig>(), It.IsAny<BitArray>()));
+        _ = mock.Setup(static m => m.GetAdjacentMineCount(It.IsAny<Position>()))
+            .Returns(static (Position position) => AdjacentMineCounts[position.ToIndex(Columns)]);
+        _ = mock.Setup(static m => m.IsMine(It.IsAny<Position>()))
+            .Returns(static (Position position) => IsMine(position));
+        _ = mock.Setup(static m => m.GetMineMap())
             .Returns(CreateMineMap);
         return mock;
     }
@@ -102,7 +102,7 @@ public sealed class GameTests
     private static Mock<IMineSolver> CreateMineSolverMock()
     {
         var mock = new Mock<IMineSolver>();
-        _ = mock.Setup(m => m.TrySafeOpen(
+        _ = mock.Setup(static m => m.TrySafeOpen(
             It.IsAny<Position>(),
             It.IsAny<GameConfig>(),
             It.IsAny<IMineField>(),
@@ -155,8 +155,8 @@ public sealed class GameTests
     private static Mock<IGameTimer> CreateTimerMock(bool hasStarted = true)
     {
         var mock = new Mock<IGameTimer>();
-        _ = mock.SetupGet(timer => timer.FirstStartTime).Returns(hasStarted ? StartTime : null);
-        _ = mock.SetupGet(timer => timer.Elapsed).Returns(TimeSpan.FromMinutes(1));
+        _ = mock.SetupGet(static timer => timer.FirstStartTime).Returns(hasStarted ? StartTime : null);
+        _ = mock.SetupGet(static timer => timer.Elapsed).Returns(TimeSpan.FromMinutes(1));
         return mock;
     }
 
@@ -232,8 +232,8 @@ public sealed class GameTests
         Assert.Equal(CellType.Number, game.Board[new(0, 0)].Type);
         Assert.Equal(1, game.Board.OpenedCount);
 
-        mineField.Verify(m => m.Generate(Config, new(0, 0), Seed), Times.Once);
-        timer.Verify(t => t.Start(), Times.Once);
+        mineField.Verify(static m => m.Generate(Config, new(0, 0), Seed), Times.Once);
+        timer.Verify(static t => t.Start(), Times.Once);
     }
 
     [Fact]
@@ -277,7 +277,7 @@ public sealed class GameTests
         Assert.True(game.HasProgress);
         Assert.False(game.IsPerformable);
 
-        timer.Verify(t => t.Pause(), Times.Once);
+        timer.Verify(static t => t.Pause(), Times.Once);
     }
 
     [Fact]
@@ -290,7 +290,7 @@ public sealed class GameTests
         Assert.Equal(GameStatus.Paused, game.Status);
         Assert.False(game.HasProgress);
 
-        timer.Verify(t => t.Pause(), Times.Once);
+        timer.Verify(static t => t.Pause(), Times.Once);
     }
 
     [Fact]
@@ -304,7 +304,7 @@ public sealed class GameTests
 
         Assert.Equal(GameStatus.InProgress, game.Status);
 
-        timer.Verify(t => t.Start(), Times.Exactly(2));
+        timer.Verify(static t => t.Start(), Times.Exactly(2));
     }
 
     [Fact]
@@ -329,7 +329,7 @@ public sealed class GameTests
 
         Assert.Equal(GameStatus.WaitingStarted, game.Status);
 
-        timer.Verify(t => t.Start(), Times.Never);
+        timer.Verify(static t => t.Start(), Times.Never);
     }
 
     [Fact]
@@ -517,7 +517,7 @@ public sealed class GameTests
         Assert.Equal(Config.BoardHeight, game.Result.BoardHeight);
         Assert.False(game.IsPerformable);
 
-        timer.Verify(t => t.Pause(), Times.Once);
+        timer.Verify(static t => t.Pause(), Times.Once);
     }
 
     [Fact]
@@ -563,7 +563,7 @@ public sealed class GameTests
         Assert.NotNull(game.Result);
         Assert.True(game.Result.IsWin);
 
-        timer.Verify(t => t.Pause(), Times.Once);
+        timer.Verify(static t => t.Pause(), Times.Once);
     }
 
     [Fact]
@@ -582,7 +582,7 @@ public sealed class GameTests
         Assert.Equal(Config.BoardWidth, saveData.BoardWidth);
         Assert.Equal(Config.MineCount, saveData.MineCount);
         Assert.Contains(new KeyValuePair<Position, CellType>(new(0, 0), CellType.Number), saveData.CellStates);
-        mineField.Verify(m => m.GetMineMap(), Times.Once);
+        mineField.Verify(static m => m.GetMineMap(), Times.Once);
     }
 
     [Fact]
@@ -648,7 +648,7 @@ public sealed class GameTests
         game.Dispose();
         game.Dispose();
 
-        scope.Verify(s => s.Dispose(), Times.Once);
+        scope.Verify(static s => s.Dispose(), Times.Once);
     }
 
     [Fact]

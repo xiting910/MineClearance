@@ -112,7 +112,7 @@ public sealed class ToastItemTests
     [Fact]
     public void InvokeClick_回调抛出异常_被吞掉()
     {
-        var item = new ToastItem("提示", Duration, () => throw new InvalidOperationException());
+        var item = new ToastItem("提示", Duration, static () => throw new InvalidOperationException());
 
         item.InvokeClick();
     }

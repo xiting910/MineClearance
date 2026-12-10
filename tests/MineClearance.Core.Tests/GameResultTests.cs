@@ -34,7 +34,7 @@ public sealed class GameResultTests
     public void CreateWin_自定义难度_抛出ArgumentException()
     {
         _ = Assert.Throws<ArgumentException>(
-            () => GameResult.CreateWin(42, GameDifficulty.Custom, StartTime, TimeSpan.Zero)
+            static () => GameResult.CreateWin(42, GameDifficulty.Custom, StartTime, TimeSpan.Zero)
         );
     }
 
@@ -67,7 +67,7 @@ public sealed class GameResultTests
     public void CreateLoss_自定义难度_抛出ArgumentException()
     {
         _ = Assert.Throws<ArgumentException>(
-            () => GameResult.CreateLoss(42, GameDifficulty.Custom, StartTime, TimeSpan.Zero, 0.5)
+            static () => GameResult.CreateLoss(42, GameDifficulty.Custom, StartTime, TimeSpan.Zero, 0.5)
         );
     }
 

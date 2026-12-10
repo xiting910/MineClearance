@@ -47,7 +47,7 @@ public sealed partial class SettingsViewModel : ObservableObject
     /// 内置图片的选项列表
     /// </summary>
     private static readonly IReadOnlyList<BackgroundImageOption> BuiltInImageOptions = [NoImageOption, ..
-        Constants.BuiltInBackgroundImageFileNames.Index().Select(obj =>
+        Constants.BuiltInBackgroundImageFileNames.Index().Select(static obj =>
             new BackgroundImageOption($"内置背景图片 {obj.Index + 1}", obj.Item)
         )
     ];
@@ -566,10 +566,10 @@ public sealed partial class SettingsViewModel : ObservableObject
         {
             options.AddRange(
                 Directory.EnumerateFiles(Constants.CustomBackgroundImageDirectory)
-                    .Where(path => AllowedImageExtensions.Contains(Path.GetExtension(path)))
-                    .Select(path => Path.GetFileName(path))
+                    .Where(static path => AllowedImageExtensions.Contains(Path.GetExtension(path)))
+                    .Select(static path => Path.GetFileName(path))
                     .Order(Infrastructure.Constants.PathComparer)
-                    .Select(fileName => new BackgroundImageOption(fileName, fileName))
+                    .Select(static fileName => new BackgroundImageOption(fileName, fileName))
             );
         }
         return options;

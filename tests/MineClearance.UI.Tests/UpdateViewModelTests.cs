@@ -42,7 +42,7 @@ public sealed class UpdateViewModelTests
         _toast = new(NullLogger<ToastViewModel>.Instance, _uiOptions);
         // 检查请求默认立即完成, 各测试按需覆盖 State 等属性
         _ = _updateService
-            .Setup(s =>
+            .Setup(static s =>
                 s.CheckNewestAsync(
                     It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<CancellationToken>()
                 )
@@ -63,7 +63,7 @@ public sealed class UpdateViewModelTests
     [Fact]
     public async Task 检查更新_手动且已是最新_提示已是最新()
     {
-        _ = _updateService.SetupGet(s => s.State).Returns(UpdateState.UpToDate);
+        _ = _updateService.SetupGet(static s => s.State).Returns(UpdateState.UpToDate);
 
         await _viewModel.CheckForUpdatesAsync(manual: true);
 
@@ -73,7 +73,7 @@ public sealed class UpdateViewModelTests
     [Fact]
     public async Task 检查更新_自动且已是最新_不提示()
     {
-        _ = _updateService.SetupGet(s => s.State).Returns(UpdateState.UpToDate);
+        _ = _updateService.SetupGet(static s => s.State).Returns(UpdateState.UpToDate);
 
         await _viewModel.CheckForUpdatesAsync(manual: false);
 
@@ -83,12 +83,12 @@ public sealed class UpdateViewModelTests
     [Fact]
     public async Task 检查更新_检查进行中_提示后台检查且不发起新请求()
     {
-        _ = _updateService.SetupGet(s => s.State).Returns(UpdateState.Checking);
+        _ = _updateService.SetupGet(static s => s.State).Returns(UpdateState.Checking);
 
         await _viewModel.CheckForUpdatesAsync(manual: true);
 
         _updateService.Verify(
-            s => s.CheckNewestAsync(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<CancellationToken>()),
+            static s => s.CheckNewestAsync(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<CancellationToken>()),
             Times.Never
         );
         Assert.Contains(_toast.Items, static item => item.Feedback.Contains("已有更新检查"));
@@ -97,7 +97,7 @@ public sealed class UpdateViewModelTests
     [Fact]
     public async Task 检查更新_下载进行中_提示稍后再检查()
     {
-        _ = _updateService.SetupGet(s => s.State).Returns(UpdateState.Downloading);
+        _ = _updateService.SetupGet(static s => s.State).Returns(UpdateState.Downloading);
 
         await _viewModel.CheckForUpdatesAsync(manual: true);
 
@@ -107,8 +107,8 @@ public sealed class UpdateViewModelTests
     [Fact]
     public async Task 检查更新_手动且检查失败_提示失败原因()
     {
-        _ = _updateService.SetupGet(s => s.State).Returns(UpdateState.CheckFailed);
-        _ = _updateService.SetupGet(s => s.Exception).Returns(new InvalidOperationException("网络错误"));
+        _ = _updateService.SetupGet(static s => s.State).Returns(UpdateState.CheckFailed);
+        _ = _updateService.SetupGet(static s => s.Exception).Returns(new InvalidOperationException("网络错误"));
 
         await _viewModel.CheckForUpdatesAsync(manual: true);
 
@@ -118,7 +118,7 @@ public sealed class UpdateViewModelTests
     [Fact]
     public async Task 检查更新_需要更新且前一状态非检查中_不提示()
     {
-        _ = _updateService.SetupGet(s => s.State).Returns(UpdateState.NeedUpdate);
+        _ = _updateService.SetupGet(static s => s.State).Returns(UpdateState.NeedUpdate);
 
         await _viewModel.CheckForUpdatesAsync(manual: false);
 
@@ -128,7 +128,7 @@ public sealed class UpdateViewModelTests
     [Fact]
     public void 刷新悬浮球_未下载_始终不可见()
     {
-        _ = _updateService.SetupGet(s => s.State).Returns(UpdateState.Idle);
+        _ = _updateService.SetupGet(static s => s.State).Returns(UpdateState.Idle);
         _uiOptions.ShowDownloadBall = true;
 
         _viewModel.RefreshBallVisibility();
@@ -139,7 +139,7 @@ public sealed class UpdateViewModelTests
     [Fact]
     public void 刷新悬浮球_下载中且允许显示_悬浮球可见()
     {
-        _ = _updateService.SetupGet(s => s.State).Returns(UpdateState.Downloading);
+        _ = _updateService.SetupGet(static s => s.State).Returns(UpdateState.Downloading);
         _uiOptions.ShowDownloadBall = true;
 
         _viewModel.RefreshBallVisibility();
@@ -150,7 +150,7 @@ public sealed class UpdateViewModelTests
     [Fact]
     public void 刷新悬浮球_下载中但禁止显示_弹出下载抽屉()
     {
-        _ = _updateService.SetupGet(s => s.State).Returns(UpdateState.Downloading);
+        _ = _updateService.SetupGet(static s => s.State).Returns(UpdateState.Downloading);
         _uiOptions.ShowDownloadBall = false;
 
         _viewModel.RefreshBallVisibility();
@@ -213,7 +213,7 @@ public sealed class UpdateViewModelTests
     {
         _viewModel.CancelDownloadCommand.Execute(null);
 
-        _updateService.Verify(s => s.CancelDownload(), Times.Once);
+        _updateService.Verify(static s => s.CancelDownload(), Times.Once);
     }
 
     [Fact]
@@ -240,7 +240,7 @@ public sealed class UpdateViewModelTests
     public void 启动更新流程_首次启动_显示欢迎提示并关闭首次启动开关()
     {
         _uiOptions.ShowFirstLaunchTip = true;
-        _ = _updateService.Setup(s => s.GetLastUpdateInfoAndCleanUp()).Returns((UpdateInfo?)null);
+        _ = _updateService.Setup(static s => s.GetLastUpdateInfoAndCleanUp()).Returns((UpdateInfo?)null);
 
         _viewModel.StartUpdateRoutine();
 
