@@ -22,8 +22,8 @@
       "sourceType": "github"
     },
     "directory-build-organization": {
-      "commit": "a1b398b7d779be0037353648ba177c870a26c0f9",
-      "computedHash": "90842094b650914091bc8f7dec41894819e9bac54a9dc3d9479eeb5813425c32",
+      "commit": "fba1556753d1beaf23c7469eed70719bdf4cc639",
+      "computedHash": "390ecb31e6685324fd4c3d082581fefcfe9cd13bc9f640020be2ea4d7628de69",
       "skillPath": "plugins/dotnet-msbuild/skills/directory-build-organization/SKILL.md",
       "source": "dotnet/skills",
       "sourceType": "github"
@@ -36,8 +36,8 @@
       "sourceType": "github"
     },
     "dotnet-pinvoke": {
-      "commit": "a1b398b7d779be0037353648ba177c870a26c0f9",
-      "computedHash": "5a7367cc0548e2d6845771e2e0af9aaff0be0c8e977c3babc1b23e051d463a21",
+      "commit": "fba1556753d1beaf23c7469eed70719bdf4cc639",
+      "computedHash": "59af45efbb3479bf5b3111f9c1ebba8132e0a2b81f26a4988b62a35e69b088a3",
       "skillPath": "plugins/dotnet-advanced/skills/dotnet-pinvoke/SKILL.md",
       "source": "dotnet/skills",
       "sourceType": "github"
@@ -78,22 +78,22 @@
       "sourceType": "github"
     },
     "msbuild": {
-      "commit": "a1b398b7d779be0037353648ba177c870a26c0f9",
-      "computedHash": "857d35abeeef13d9ea68deaae77d4228ea48586b4e028c7d73e9f35a5ef8611c",
+      "commit": "fba1556753d1beaf23c7469eed70719bdf4cc639",
+      "computedHash": "d7d3576911a0c46bb55dcbac29c21ce8cee412cf44402ffdebad76271b79ad18",
       "skillPath": "plugins/dotnet/skills/msbuild/SKILL.md",
       "source": "dotnet/skills",
       "sourceType": "github"
     },
     "msbuild-antipatterns": {
-      "commit": "a1b398b7d779be0037353648ba177c870a26c0f9",
-      "computedHash": "5224b7292c887bb51e5ef48fdec0d4db985d92bdd30a13700e6c66c19c7ec9ff",
+      "commit": "fba1556753d1beaf23c7469eed70719bdf4cc639",
+      "computedHash": "e598a5dda0375f4db65ddf7a317cf3c058a3d139533f386e9a770371a4ea4ddc",
       "skillPath": "plugins/dotnet-msbuild/skills/msbuild-antipatterns/SKILL.md",
       "source": "dotnet/skills",
       "sourceType": "github"
     },
     "process-api-net11": {
-      "commit": "a1b398b7d779be0037353648ba177c870a26c0f9",
-      "computedHash": "46063dbb8b633c6209aeaef225444059b0e1cf484248c445405d292570c138a6",
+      "commit": "fba1556753d1beaf23c7469eed70719bdf4cc639",
+      "computedHash": "73d595b8e0e860aa625ad0e040ce8d50c8857ea10f86cecca83c776efb3b8a22",
       "skillPath": "plugins/dotnet11/skills/process-api-net11/SKILL.md",
       "source": "dotnet/skills",
       "sourceType": "github"

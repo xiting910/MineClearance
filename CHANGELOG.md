@@ -11,11 +11,12 @@
 
 ### Added
 
-- 工程化: 新增 AGENTS.md 工作区规范与 20 项 dotnet/skills 仓库级技能 (技能覆盖 .NET 性能分析、重构、GitHub Actions、MSBuild、测试与诊断等场景, 含参考文档与辅助脚本; skills-lock.json 固定来源为 dotnet/skills 的 a1b398b7d779be0037353648ba177c870a26c0f9 并记录每个技能的 computedHash)
+- 工程化: 新增 AGENTS.md 工作区规范与 20 项 dotnet/skills 仓库级技能 (技能覆盖 .NET 性能分析、重构、GitHub Actions、MSBuild、测试与诊断等场景, 含参考文档与辅助脚本; skills-lock.json 记录 dotnet/skills 来源提交与各技能的 computedHash)
 
 ### Changed
 
 - 代码风格: 匿名函数统一声明为 static (按 .editorconfig 的 csharp_prefer_static_anonymous_function 约定, 为 Core / Infrastructure / UI 与各测试项目中不捕获外部状态的 lambda 及匿名方法补上 static 修饰, 避免无谓的闭包分配, 行为不变)
+- 工程化: 同步更新 dotnet/skills 的 5 项技能至 fba1556753d1beaf23c7469eed70719bdf4cc639
 
 ---
 
