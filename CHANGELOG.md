@@ -17,6 +17,7 @@
 
 - 代码风格: 匿名函数统一声明为 static (按 .editorconfig 的 csharp_prefer_static_anonymous_function 约定, 为 Core / Infrastructure / UI 与各测试项目中不捕获外部状态的 lambda 及匿名方法补上 static 修饰, 避免无谓的闭包分配, 行为不变)
 - 工程化: 同步更新 dotnet/skills 的 5 项技能至 fba1556753d1beaf23c7469eed70719bdf4cc639
+- 工程化: 移除测试项目未使用的 coverlet.collector 包引用与中央版本项 (测试使用 Microsoft.Testing.Platform 运行器且 CI 未启用覆盖率收集; 同时将 CI 上传测试结果至 PR 评论的步骤名由 "Upload coverage to PR comment" 更正为 "Upload test results to PR comment")
 
 ---
 

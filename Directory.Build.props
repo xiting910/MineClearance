@@ -49,7 +49,6 @@
 
   <!-- 仅测试项目: 引用测试相关的 NuGet 包 -->
   <ItemGroup Condition="'$(IsTestProject)' == 'true'">
-    <PackageReference Include="coverlet.collector" />
     <PackageReference Include="Moq" />
     <PackageReference Include="xunit.v3" />
   </ItemGroup>

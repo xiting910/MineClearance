@@ -62,7 +62,7 @@ jobs:
           retention-days: 7
 
       # 7. 在 PR 评论中显示测试摘要
-      - name: Upload coverage to PR comment
+      - name: Upload test results to PR comment
         if: github.event_name == 'pull_request' && always()
         uses: dorny/test-reporter@v3
         with:
