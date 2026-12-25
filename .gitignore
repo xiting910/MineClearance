@@ -11,4 +11,3 @@ publish/
 
 # 测试产物
 TestResults/
-!TestResults/*.trx
